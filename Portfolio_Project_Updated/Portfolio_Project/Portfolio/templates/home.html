@@ -1,0 +1,15 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Home
+{% endblock %}
+
+{% block content %}
+  {% if profile %}
+    <h1>Hi, I am {{ profile.name }}</h1>
+    <h4>{{ profile.designation }}</h4>
+    <p>{{ profile.bio }}</p>
+  {% else %}
+    <h1>Welcome to my Portfolio</h1>
+  {% endif %}
+{% endblock %}

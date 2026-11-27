@@ -1,0 +1,41 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Search Book
+{% endblock %}
+
+{% block content %}
+  <h1>Search Book</h1>
+  <form method="GET">
+    <input type="text" name="title" placeholder="Title">
+    <input type="text" name="author" placeholder="Author">
+    <input type="text" name="category" placeholder="Category">
+    <button type="submit" class="btn btn-success">Search</button>
+  </form>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in books %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.title }}</td>
+          <td>{{ data.author }}</td>
+          <td>{{ data.category }}</td>
+          <td>{{ data.quantity }}</td>
+          <td>
+            <a href="{% url 'issue_book' data.id %}" class="btn btn-primary">Issue</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

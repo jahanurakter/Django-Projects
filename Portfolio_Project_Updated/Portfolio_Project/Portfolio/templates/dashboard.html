@@ -1,0 +1,124 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Dashboard
+{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ request.user.username }}</h1>
+
+  <h3>Profile</h3>
+  {% if profile %}
+    <p>Name: {{ profile.name }}</p>
+    <p>Designation: {{ profile.designation }}</p>
+  {% else %}
+    <p>Please update your profile first.</p>
+  {% endif %}
+  <a href="{% url 'update_profile' %}" class="btn btn-success">Update Profile</a>
+  <a href="{% url 'cv_view' %}" class="btn btn-primary">View CV</a>
+  <a href="{% url 'download_cv' %}" class="btn btn-secondary">Download CV</a>
+
+  <h3 class="mt-4">Skills</h3>
+  <a href="{% url 'add_skill' %}" class="btn btn-primary">Add Skill</a>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Skill</th>
+        <th>Level</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in skills %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.skill_name }}</td>
+          <td>{{ data.proficiency_level }}</td>
+          <td>
+            <a href="{% url 'update_skill' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_skill' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3 class="mt-4">Projects</h3>
+  <a href="{% url 'add_project' %}" class="btn btn-primary">Add Project</a>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Title</th>
+        <th>Technology</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in projects %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.title }}</td>
+          <td>{{ data.technology_used }}</td>
+          <td>
+            <a href="{% url 'update_project' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_project' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3 class="mt-4">Experience</h3>
+  <a href="{% url 'add_experience' %}" class="btn btn-primary">Add Experience</a>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Company</th>
+        <th>Position</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in experiences %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.company_name }}</td>
+          <td>{{ data.position }}</td>
+          <td>
+            <a href="{% url 'update_experience' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_experience' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3 class="mt-4">Education</h3>
+  <a href="{% url 'add_education' %}" class="btn btn-primary">Add Education</a>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Institute</th>
+        <th>Degree</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in educations %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.institute_name }}</td>
+          <td>{{ data.degree }}</td>
+          <td>
+            <a href="{% url 'update_education' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_education' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

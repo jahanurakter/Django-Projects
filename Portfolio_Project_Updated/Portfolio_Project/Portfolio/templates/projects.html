@@ -1,0 +1,28 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Projects
+{% endblock %}
+
+{% block content %}
+  <h1>Projects</h1>
+  <div class="row">
+    {% for data in projects %}
+      <div class="col-md-4">
+        <div class="card">
+          {% if data.image %}
+            <img src="{{ data.image.url }}" class="card-img-top">
+          {% endif %}
+          <div class="card-header">{{ data.title }}</div>
+          <div class="card-body">
+            <p>{{ data.description }}</p>
+            <p>Technology: {{ data.technology_used }}</p>
+            {% if data.project_link %}
+              <a href="{{ data.project_link }}" class="btn btn-primary">View Project</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

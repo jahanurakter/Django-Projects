@@ -1,0 +1,46 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Dashboard
+{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ request.user.username }}</h1>
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header">Total Task</div>
+        <div class="card-body">
+          <h5 class="card-title">{{total_task}}</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header">Pending Task</div>
+        <div class="card-body">
+          <h5 class="card-title">{{pending_task}}</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header">Completed Task</div>
+        <div class="card-body">
+          <h5 class="card-title">{{completed_task}}</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header">Overdue Task</div>
+        <div class="card-body">
+          <h5 class="card-title">{{overdue_task}}</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

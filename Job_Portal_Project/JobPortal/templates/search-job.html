@@ -1,0 +1,50 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  <h1>Search Jobs</h1>
+  <form method="GET" class="d-flex mb-3">
+    <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Search by title, category or skill">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Title</th>
+        <th>Company</th>
+        <th>Openings</th>
+        <th>Category</th>
+        <th>Skills</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in jobs %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.title }}</td>
+          <td>{{ data.recruiter.recruiter_profile.company_name }}</td>
+          <td>{{ data.openings }}</td>
+          <td>{{ data.category }}</td>
+          <td>{{ data.skills }}</td>
+          <td>{{ data.description }}</td>
+          <td>
+            {% if data.id in applied_ids %}
+              <span class="badge bg-success">Applied</span>
+            {% else %}
+              <a href="{% url 'apply_job' data.id %}" class="btn btn-success">Apply</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8">No job found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

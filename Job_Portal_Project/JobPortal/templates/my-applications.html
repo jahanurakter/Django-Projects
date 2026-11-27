@@ -1,0 +1,31 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  <h1>My Applications</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Job Title</th>
+        <th>Company</th>
+        <th>Category</th>
+        <th>Applied At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in applications %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.job.title }}</td>
+          <td>{{ data.job.recruiter.recruiter_profile.company_name }}</td>
+          <td>{{ data.job.category }}</td>
+          <td>{{ data.applied_at }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

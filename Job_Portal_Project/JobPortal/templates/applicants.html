@@ -1,0 +1,41 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  <h1>Applicants for: {{ job.title }}</h1>
+  <p>Required skills: {{ job.skills }}</p>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Skills</th>
+        <th>Skill Match</th>
+        <th>Resume</th>
+        <th>Applied At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in data_list %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.application.jobseeker.user_profile.display_name }}</td>
+          <td>{{ data.application.jobseeker.email }}</td>
+          <td>{{ data.seeker.skills }}</td>
+          <td>{{ data.percent }}%</td>
+          <td>
+            {% if data.seeker.resume %}
+              <a href="{{ data.seeker.resume.url }}" target="_blank">Download</a>
+            {% endif %}
+          </td>
+          <td>{{ data.application.applied_at }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{% url 'job_list' %}" class="btn btn-secondary">Back</a>
+{% endblock %}

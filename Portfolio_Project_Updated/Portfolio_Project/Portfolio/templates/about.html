@@ -1,0 +1,19 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  About
+{% endblock %}
+
+{% block content %}
+  <h1>About Me</h1>
+  {% if profile %}
+    {% if profile.photo %}
+      <img src="{{ profile.photo.url }}" width="150">
+    {% endif %}
+    <p>Name: {{ profile.name }}</p>
+    <p>Designation: {{ profile.designation }}</p>
+    <p>Bio: {{ profile.bio }}</p>
+    <p>Email: {{ profile.email }}</p>
+    <p>Phone: {{ profile.phone }}</p>
+  {% endif %}
+{% endblock %}

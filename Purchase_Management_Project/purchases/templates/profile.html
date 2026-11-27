@@ -1,0 +1,79 @@
+{% extends 'master/base.html' %}
+
+{% block title %}
+    My Profile
+{% endblock title %}
+
+{% block body %}
+<div class="row justify-content-center my-5">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-warning text-dark text-center py-4">
+                {% if profile_data.picture %}
+                    <img src="{{ profile_data.picture.url }}"
+                         alt="{{ profile_data.full_name|default:request.user.username }}"
+                         class="rounded-circle border border-3 border-white mb-3"
+                         width="120"
+                         height="120">
+                {% else %}
+                    <div class="rounded-circle bg-white text-warning d-inline-flex align-items-center justify-content-center mb-3 p-4">
+                        <span class="display-5 fw-bold">{{ profile_data.full_name|default:request.user.username|slice:":1"|upper }}</span>
+                    </div>
+                {% endif %}
+                <h1 class="h3 mb-1">{{ profile_data.full_name|default:request.user.username }}</h1>
+                <p class="mb-0">@{{ request.user.username }}</p>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h5 mb-0">Profile Information</h2>
+                    <a class="btn btn-warning" href="{% url 'update_profile' %}">Update Profile</a>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card h-100 bg-light">
+                            <div class="card-body">
+                                <h3 class="h6 text-muted">Full Name</h3>
+                                <p class="mb-0">{{ profile_data.full_name|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 bg-light">
+                            <div class="card-body">
+                                <h3 class="h6 text-muted">Username</h3>
+                                <p class="mb-0">{{ request.user.username }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 bg-light">
+                            <div class="card-body">
+                                <h3 class="h6 text-muted">Email</h3>
+                                <p class="mb-0">{{ request.user.email|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 bg-light">
+                            <div class="card-body">
+                                <h3 class="h6 text-muted">Phone</h3>
+                                <p class="mb-0">{{ profile_data.phone|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h3 class="h6 text-muted">Address</h3>
+                                <p class="mb-0">{{ profile_data.address|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}

@@ -1,0 +1,38 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Experience
+{% endblock %}
+
+{% block content %}
+  <h1>Experience</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Company</th>
+        <th>Position</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in experiences %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.company_name }}</td>
+          <td>{{ data.position }}</td>
+          <td>{{ data.start_date }}</td>
+          <td>{{ data.end_date|default:"Present" }}</td>
+          <td>{{ data.description }}</td>
+          <td>
+            <a href="{% url 'update_experience' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_experience' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

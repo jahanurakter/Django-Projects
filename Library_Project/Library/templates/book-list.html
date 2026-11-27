@@ -1,0 +1,45 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Book List
+{% endblock %}
+
+{% block content %}
+  <h1>Book List</h1>
+  {% if request.user.is_staff %}
+    <a href="{% url 'add_book' %}" class="btn btn-primary">Add Book</a>
+  {% endif %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>ISBN</th>
+        <th>Quantity</th>
+        {% if request.user.is_staff %}
+          <th>Action</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in books %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.title }}</td>
+          <td>{{ data.author }}</td>
+          <td>{{ data.category }}</td>
+          <td>{{ data.isbn }}</td>
+          <td>{{ data.quantity }}</td>
+          {% if request.user.is_staff %}
+            <td>
+              <a href="{% url 'update_book' data.id %}" class="btn btn-primary">Edit</a>
+              <a href="{% url 'delete_book' data.id %}" class="btn btn-danger">Delete</a>
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

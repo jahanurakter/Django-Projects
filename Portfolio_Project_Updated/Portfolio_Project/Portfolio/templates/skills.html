@@ -1,0 +1,32 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Skills
+{% endblock %}
+
+{% block content %}
+  <h1>Skills</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Skill</th>
+        <th>Level</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in skills %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.skill_name }}</td>
+          <td>{{ data.proficiency_level }}</td>
+          <td>
+            <a href="{% url 'update_skill' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_skill' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

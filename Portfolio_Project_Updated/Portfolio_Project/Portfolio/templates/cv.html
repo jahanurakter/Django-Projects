@@ -1,0 +1,87 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  CV
+{% endblock %}
+
+{% block content %}
+  <style>
+    .cv-paper { max-width: 800px; margin: 20px auto; padding: 30px 40px; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #000; }
+    .cv-name { font-size: 28px; font-weight: bold; margin: 0; }
+    .cv-title { font-size: 16px; font-weight: bold; margin: 0; }
+    .cv-contact { margin: 0 0 10px 0; }
+    .cv-heading { font-size: 16px; font-weight: bold; border-bottom: 1px solid #000; margin: 18px 0 8px 0; padding-bottom: 2px; }
+    .cv-row { display: flex; justify-content: space-between; font-weight: bold; }
+    .cv-list { list-style: none; padding-left: 15px; margin: 2px 0 8px 0; }
+    .cv-list li::before { content: "\25AA\00a0"; }
+  </style>
+
+  <div class="text-end mt-3">
+    <a href="{% url 'download_cv' %}" class="btn btn-success">Download CV (PDF)</a>
+  </div>
+
+  <div class="cv-paper">
+    <p class="cv-name">{{ cv.name|upper }}</p>
+    <p class="cv-title">{{ cv.designation }}</p>
+    <p class="cv-contact">{{ cv.email }}{% if cv.email and cv.phone %} | {% endif %}{{ cv.phone }}</p>
+
+    {% if cv.summary %}
+      <div class="cv-heading">PROFESSIONAL SUMMARY</div>
+      {% for line in cv.summary %}
+        <p>{{ line }}</p>
+      {% endfor %}
+    {% endif %}
+
+    {% if cv.skills %}
+      <div class="cv-heading">TECHNICAL SKILLS</div>
+      <ul class="cv-list">
+        {% for data in cv.skills %}
+          <li><b>{{ data.level }}:</b> {{ data.names }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if cv.experiences %}
+      <div class="cv-heading">PROFESSIONAL EXPERIENCE</div>
+      {% for data in cv.experiences %}
+        <div class="cv-row"><span>{{ data.position }}</span><span>{{ data.duration }}</span></div>
+        <div>{{ data.company }}</div>
+        <ul class="cv-list">
+          {% for line in data.points %}
+            <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
+    {% endif %}
+
+    {% if cv.educations %}
+      <div class="cv-heading">EDUCATION</div>
+      {% for data in cv.educations %}
+        <div class="cv-row"><span>{{ data.degree }}</span><span>{{ data.year }}</span></div>
+        <div>{{ data.institute }}</div>
+        {% if data.result %}
+          <div>Result: {{ data.result }}</div>
+        {% endif %}
+        <div class="mb-2"></div>
+      {% endfor %}
+    {% endif %}
+
+    {% if cv.projects %}
+      <div class="cv-heading">PROJECT &amp; RESEARCH</div>
+      {% for data in cv.projects %}
+        <div><b>{{ data.title }}</b></div>
+        <ul class="cv-list">
+          {% for line in data.points %}
+            <li>{{ line }}</li>
+          {% endfor %}
+          {% if data.technology %}
+            <li>Core Technologies: {{ data.technology }}</li>
+          {% endif %}
+          {% if data.link %}
+            <li>Project Link: <a href="{{ data.link }}">View Project</a></li>
+          {% endif %}
+        </ul>
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endblock %}

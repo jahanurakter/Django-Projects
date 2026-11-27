@@ -1,0 +1,36 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Education
+{% endblock %}
+
+{% block content %}
+  <h1>Education</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Institute</th>
+        <th>Degree</th>
+        <th>Passing Year</th>
+        <th>Result</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in educations %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.institute_name }}</td>
+          <td>{{ data.degree }}</td>
+          <td>{{ data.passing_year }}</td>
+          <td>{{ data.result }}</td>
+          <td>
+            <a href="{% url 'update_education' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_education' data.id %}" class="btn btn-primary">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

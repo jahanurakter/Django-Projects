@@ -1,0 +1,40 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  Dashboard
+{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ request.user.username }}</h1>
+  <p>Total Fine: {{ total_fine }} Tk</p>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Member</th>
+        <th>Book</th>
+        <th>Issue Date</th>
+        <th>Return Date</th>
+        <th>Fine</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in issue_books %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.member.username }}</td>
+          <td>{{ data.book.title }}</td>
+          <td>{{ data.issue_date }}</td>
+          <td>{{ data.return_date|default:"Not returned" }}</td>
+          <td>{{ data.fine }}</td>
+          <td>
+            {% if not data.return_date %}
+              <a href="{% url 'return_book' data.id %}" class="btn btn-primary">Return</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

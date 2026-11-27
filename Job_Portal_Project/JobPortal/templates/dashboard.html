@@ -1,0 +1,60 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ request.user.user_profile.display_name }} ({{ user_type }})</h1>
+
+  {% if user_type == 'Recruiter' %}
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">Total Jobs Posted</div>
+          <div class="card-body"><h3 class="card-title">{{ total_job }}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">Total Openings</div>
+          <div class="card-body"><h3 class="card-title">{{ total_opening }}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">Total Applications</div>
+          <div class="card-body"><h3 class="card-title">{{ total_application }}</h3></div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <a href="{% url 'add_job' %}" class="btn btn-primary">Post Job</a>
+    <a href="{% url 'job_list' %}" class="btn btn-success">My Jobs</a>
+    <a href="{% url 'skill_match_view' %}" class="btn btn-warning">Matched Jobseekers</a>
+  {% else %}
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">Available Jobs</div>
+          <div class="card-body"><h3 class="card-title">{{ total_available }}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">Skill Matched Jobs</div>
+          <div class="card-body"><h3 class="card-title">{{ total_matched }}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">Applied Jobs</div>
+          <div class="card-body"><h3 class="card-title">{{ total_applied }}</h3></div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <a href="{% url 'search_job' %}" class="btn btn-primary">Search Jobs</a>
+    <a href="{% url 'skill_match_view' %}" class="btn btn-warning">Matched Jobs</a>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  {% if user_type == 'Jobseeker' %}
+    <h1>Jobs Matching Your Skills</h1>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>SL</th>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Required Skills</th>
+          <th>Matched Skills</th>
+          <th>Match</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for data in match_list %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ data.job.title }}</td>
+            <td>{{ data.job.recruiter.recruiter_profile.company_name }}</td>
+            <td>{{ data.job.skills }}</td>
+            <td>{{ data.common|join:", " }}</td>
+            <td>{{ data.percent }}%</td>
+            <td>
+              {% if data.applied %}
+                <span class="badge bg-success">Applied</span>
+              {% else %}
+                <a href="{% url 'apply_job' data.job.id %}" class="btn btn-success">Apply</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7">No matching job found. Update your skills in Profile.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <h1>Jobseekers Matching Your Jobs</h1>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>SL</th>
+          <th>Job Title</th>
+          <th>Jobseeker</th>
+          <th>Email</th>
+          <th>Matched Skills</th>
+          <th>Match</th>
+          <th>Resume</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for data in match_list %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ data.job.title }}</td>
+            <td>{{ data.seeker.user.user_profile.display_name }}</td>
+            <td>{{ data.seeker.user.email }}</td>
+            <td>{{ data.common|join:", " }}</td>
+            <td>{{ data.percent }}%</td>
+            <td>
+              {% if data.seeker.resume %}
+                <a href="{{ data.seeker.resume.url }}" target="_blank">Download</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7">No matching jobseeker found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

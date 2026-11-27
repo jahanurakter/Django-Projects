@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Job Portal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        {% if request.user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'dashboard_view' %}">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'profile_update_view' %}">Profile</a>
+          </li>
+          {% if request.user.user_profile.user_type == 'Recruiter' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'job_list' %}">My Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'add_job' %}">Post Job</a>
+            </li>
+          {% elif request.user.user_profile.user_type == 'Jobseeker' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'search_job' %}">Search Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'my_application' %}">My Applications</a>
+            </li>
+          {% endif %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'skill_match_view' %}">Skill Matching</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'logout_view' %}">Logout</a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'register_view' %}">Register</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login_view' %}">Login</a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

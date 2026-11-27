@@ -1,0 +1,39 @@
+{% extends 'master/base.html' %}
+
+{% block page_title %}
+  {{ title }}
+{% endblock %}
+
+{% block content %}
+  <h1>My Jobs</h1>
+  <a href="{% url 'add_job' %}" class="btn btn-primary">Post Job</a>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>SL</th>
+        <th>Title</th>
+        <th>Openings</th>
+        <th>Category</th>
+        <th>Skills</th>
+        <th>Applicants</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in jobs %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ data.title }}</td>
+          <td>{{ data.openings }}</td>
+          <td>{{ data.category }}</td>
+          <td>{{ data.skills }}</td>
+          <td><a href="{% url 'applicant_list' data.id %}">{{ data.job_application.count }}</a></td>
+          <td>
+            <a href="{% url 'update_job' data.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_job' data.id %}" class="btn btn-danger">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
